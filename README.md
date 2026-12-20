@@ -1,3 +1,6 @@
+> [!IMPORTANT]
+> **This Home Assistant integration is build with Claude.ai.**
+
 # Extron DMP voor Home Assistant
 
 Lees en bedien een **Extron DMP 64** (en DMP 64 Plus) vanuit Home Assistant via Telnet (Extron
