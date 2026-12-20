@@ -1,0 +1,208 @@
+{
+  "entity": {
+    "number": {
+      "input_gain": {
+        "default": "mdi:audio-input-rca"
+      },
+      "premix_gain": {
+        "default": "mdi:tune-vertical"
+      },
+      "virtual_return_gain": {
+        "default": "mdi:swap-horizontal"
+      },
+      "output_gain": {
+        "default": "mdi:volume-high"
+      },
+      "mix_gain": {
+        "default": "mdi:vector-link"
+      },
+      "group_gain": {
+        "default": "mdi:tune-variant"
+      },
+      "input_gain_named": {
+        "default": "mdi:audio-input-rca"
+      },
+      "premix_gain_named": {
+        "default": "mdi:tune-vertical"
+      },
+      "output_gain_named": {
+        "default": "mdi:volume-high"
+      },
+      "mix_gain_named": {
+        "default": "mdi:vector-link"
+      },
+      "input_gain_box": {
+        "default": "mdi:form-textbox"
+      },
+      "premix_gain_box": {
+        "default": "mdi:form-textbox"
+      },
+      "virtual_return_gain_box": {
+        "default": "mdi:form-textbox"
+      },
+      "output_gain_box": {
+        "default": "mdi:form-textbox"
+      },
+      "mix_gain_box": {
+        "default": "mdi:form-textbox"
+      },
+      "group_gain_box": {
+        "default": "mdi:form-textbox"
+      },
+      "input_gain_named_box": {
+        "default": "mdi:form-textbox"
+      },
+      "premix_gain_named_box": {
+        "default": "mdi:form-textbox"
+      },
+      "output_gain_named_box": {
+        "default": "mdi:form-textbox"
+      },
+      "mix_gain_named_box": {
+        "default": "mdi:form-textbox"
+      },
+      "input_pair_gain": {
+        "default": "mdi:audio-input-stereo-minijack"
+      },
+      "output_pair_gain": {
+        "default": "mdi:speaker-multiple"
+      },
+      "input_pair_gain_box": {
+        "default": "mdi:form-textbox"
+      },
+      "output_pair_gain_box": {
+        "default": "mdi:form-textbox"
+      }
+    },
+    "switch": {
+      "input_mute": {
+        "default": "mdi:audio-input-rca",
+        "state": {
+          "on": "mdi:volume-off"
+        }
+      },
+      "premix_mute": {
+        "default": "mdi:volume-high",
+        "state": {
+          "on": "mdi:volume-off"
+        }
+      },
+      "virtual_return_mute": {
+        "default": "mdi:volume-high",
+        "state": {
+          "on": "mdi:volume-off"
+        }
+      },
+      "output_mute": {
+        "default": "mdi:speaker",
+        "state": {
+          "on": "mdi:speaker-off"
+        }
+      },
+      "mix_mute": {
+        "default": "mdi:vector-link",
+        "state": {
+          "on": "mdi:link-off"
+        }
+      },
+      "group_mute": {
+        "default": "mdi:volume-high",
+        "state": {
+          "on": "mdi:volume-off"
+        }
+      },
+      "input_mute_named": {
+        "default": "mdi:audio-input-rca",
+        "state": {
+          "on": "mdi:volume-off"
+        }
+      },
+      "premix_mute_named": {
+        "default": "mdi:volume-high",
+        "state": {
+          "on": "mdi:volume-off"
+        }
+      },
+      "output_mute_named": {
+        "default": "mdi:speaker",
+        "state": {
+          "on": "mdi:speaker-off"
+        }
+      },
+      "mix_mute_named": {
+        "default": "mdi:vector-link",
+        "state": {
+          "on": "mdi:link-off"
+        }
+      },
+      "input_pair_mute": {
+        "default": "mdi:audio-input-stereo-minijack",
+        "state": {
+          "on": "mdi:volume-off"
+        }
+      },
+      "output_pair_mute": {
+        "default": "mdi:speaker-multiple",
+        "state": {
+          "on": "mdi:volume-off"
+        }
+      }
+    },
+    "select": {
+      "preset": {
+        "default": "mdi:playlist-music"
+      }
+    },
+    "sensor": {
+      "firmware": {
+        "default": "mdi:chip"
+      },
+      "part_number": {
+        "default": "mdi:barcode"
+      },
+      "model": {
+        "default": "mdi:information-outline"
+      },
+      "input_meter": {
+        "default": "mdi:waveform"
+      },
+      "output_meter": {
+        "default": "mdi:waveform"
+      },
+      "virtual_return_meter": {
+        "default": "mdi:waveform"
+      },
+      "supply_3v3": {
+        "default": "mdi:flash-triangle-outline"
+      },
+      "supply_5v": {
+        "default": "mdi:flash-triangle-outline"
+      },
+      "supply_neg_5v": {
+        "default": "mdi:flash-triangle-outline"
+      },
+      "supply_12v": {
+        "default": "mdi:flash-triangle-outline"
+      },
+      "supply_neg_12v": {
+        "default": "mdi:flash-triangle-outline"
+      },
+      "input_meter_named": {
+        "default": "mdi:waveform"
+      },
+      "output_meter_named": {
+        "default": "mdi:waveform"
+      }
+    },
+    "button": {
+      "rediscover": {
+        "default": "mdi:magnify-scan"
+      }
+    }
+  },
+  "services": {
+    "send_command": {
+      "service": "mdi:console"
+    }
+  }
+}

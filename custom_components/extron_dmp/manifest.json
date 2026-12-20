@@ -1,0 +1,24 @@
+{
+  "domain": "extron_dmp",
+  "name": "Extron DMP",
+  "codeowners": [
+    "@AbeltjeNL"
+  ],
+  "config_flow": true,
+  "dependencies": [],
+  "dhcp": [
+    {
+      "macaddress": "0005A6*"
+    }
+  ],
+  "documentation": "https://github.com/AbeltjeNL/extron_dmp",
+  "integration_type": "device",
+  "iot_class": "local_push",
+  "issue_tracker": "https://github.com/AbeltjeNL/extron_dmp/issues",
+  "loggers": [
+    "custom_components.extron_dmp"
+  ],
+  "quality_scale": "gold",
+  "requirements": [],
+  "version": "1.1.0"
+}

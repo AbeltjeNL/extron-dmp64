@@ -1,0 +1,75 @@
+rules:
+  # Bronze
+  action-setup: done
+  appropriate-polling: done
+  brands: done
+  common-modules: done
+  config-flow: done
+  config-flow-test-coverage: done
+  dependency-transparency: done
+  docs-actions: done
+  docs-high-level-description: done
+  docs-installation-instructions: done
+  docs-removal-instructions: done
+  entity-event-setup: done
+  entity-unique-id: done
+  has-entity-name: done
+  runtime-data: done
+  test-before-configure: done
+  test-before-setup: done
+  unique-config-entry: done
+  docs-conditions:
+    status: exempt
+    comment: The integration provides no conditions.
+  docs-triggers:
+    status: exempt
+    comment: The integration provides no triggers.
+  # Silver
+  action-exceptions: done
+  config-entry-unloading: done
+  docs-configuration-parameters: done
+  docs-installation-parameters: done
+  entity-unavailable: done
+  integration-owner: done
+  log-when-unavailable: done
+  parallel-updates: done
+  reauthentication-flow: done
+  test-coverage: done
+  # Gold
+  devices: done
+  diagnostics: done
+  discovery: done
+  discovery-update-info: done
+  docs-data-update: done
+  docs-examples: done
+  docs-known-limitations: done
+  docs-supported-devices: done
+  docs-supported-functions: done
+  docs-troubleshooting: done
+  docs-use-cases: done
+  dynamic-devices:
+    status: exempt
+    comment: One config entry is one DMP; there are no devices that come and go.
+  entity-category: done
+  entity-device-class:
+    status: done
+    comment: Gains are dB settings for which no number device class exists.
+  entity-disabled-by-default: done
+  entity-translations: done
+  exception-translations: done
+  icon-translations: done
+  reconfiguration-flow: done
+  repair-issues: done
+  stale-devices:
+    status: exempt
+    comment: One config entry is one device; it is removed together with the entry.
+  # Platinum
+  async-dependency: done
+  inject-websession:
+    status: exempt
+    comment: The device is reached over Telnet, not HTTP.
+  strict-typing:
+    status: done
+    comment: >-
+      Enforced with mypy strict via [tool.mypy] in pyproject.toml; the core
+      .strict-typing list does not apply to a custom integration.
