@@ -1,0 +1,22 @@
+[project]
+name = "extron-dmp-homeassistant"
+version = "1.1.0"
+requires-python = ">=3.14.2"
+
+[dependency-groups]
+test = ["pytest-homeassistant==2026.11.3"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+# Let Home Assistant install its httpx alias before respx is imported.
+addopts = "-p no:respx"
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.mypy]
+python_version = "3.14"
+strict = true
+ignore_missing_imports = true
+follow_imports = "silent"
+files = ["custom_components/extron_dmp"]
