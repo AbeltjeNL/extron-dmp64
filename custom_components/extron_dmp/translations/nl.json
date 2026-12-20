@@ -1,0 +1,351 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Extron DMP",
+        "description": "Verbind met de Extron DMP via Telnet (SIS). Laat het wachtwoord leeg als er geen is ingesteld.",
+        "data": {
+          "host": "Host",
+          "port": "Poort",
+          "password": "Wachtwoord"
+        },
+        "data_description": {
+          "host": "IP-adres of hostnaam van de DMP",
+          "password": "Administrator- of userwachtwoord van de DMP",
+          "port": "Telnetpoort van de DMP (standaard 23)"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Wachtwoord voor Extron DMP",
+        "description": "De DMP op {host} weigerde het wachtwoord. Vul het huidige wachtwoord in.",
+        "data": {
+          "password": "Wachtwoord"
+        },
+        "data_description": {
+          "password": "Administrator- of userwachtwoord van de DMP"
+        }
+      },
+      "reconfigure": {
+        "title": "Extron DMP opnieuw instellen",
+        "data": {
+          "host": "Host",
+          "port": "Poort",
+          "password": "Wachtwoord"
+        },
+        "data_description": {
+          "host": "IP-adres of hostnaam van de DMP",
+          "port": "Telnetpoort van de DMP (standaard 23)",
+          "password": "Administrator- of userwachtwoord van de DMP"
+        }
+      },
+      "channels": {
+        "title": "Gebruikte ingangen en uitgangen",
+        "description": "Kanalen met een eigen naam in de DMP zijn alvast aangevinkt. Entiteiten van kanalen die je niet aanvinkt worden uitgeschakeld aangemaakt; dit kun je later wijzigen in de opties.",
+        "data": {
+          "inputs": "Gebruikte ingangen",
+          "outputs": "Gebruikte uitgangen",
+          "power_off": "De DMP wordt soms uitgeschakeld"
+        },
+        "data_description": {
+          "inputs": "Entiteiten van niet-aangevinkte ingangen (en hun mixpunten en meters) worden uitgeschakeld. Weer aanvinken schakelt ze weer in.",
+          "outputs": "Entiteiten van niet-aangevinkte uitgangen (en hun mixpunten en meters) worden uitgeschakeld. Weer aanvinken schakelt ze weer in.",
+          "power_off": "Vink dit aan als de DMP samen met je audio wordt uitgeschakeld. Als hij wegvalt, meldt de integratie dat één keer, probeert het een paar keer en wacht daarna rustig (elke minuut een controle, zonder logmeldingen) tot de DMP weer aan gaat; zodra de DMP zich op het netwerk meldt, wordt direct verbonden."
+        }
+      },
+      "discovery_confirm": {
+        "title": "Extron {model} gevonden",
+        "description": "Er is een Extron {model} gevonden op {host}. Vul het wachtwoord in (leeg laten als er geen is ingesteld).",
+        "data": {
+          "password": "Wachtwoord"
+        },
+        "data_description": {
+          "password": "Administrator- of userwachtwoord van de DMP"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Kan geen verbinding maken met de DMP",
+      "invalid_auth": "Wachtwoord ontbreekt of is onjuist",
+      "unknown": "Onverwachte fout"
+    },
+    "abort": {
+      "already_configured": "Deze DMP is al ingesteld",
+      "unique_id_mismatch": "Dit is een andere DMP dan de ingestelde",
+      "not_supported": "Dit Extron-apparaat is geen DMP",
+      "cannot_connect": "Kan geen verbinding maken met de DMP"
+    },
+    "flow_title": "{name}"
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Extron DMP opties",
+        "data": {
+          "scan_interval": "Interval volledige verversing (seconden)",
+          "preset_count": "Aantal presets",
+          "meters": "Signaalmeters (experimenteel)",
+          "allow_control": "Bediening toestaan",
+          "inputs": "Gebruikte ingangen",
+          "outputs": "Gebruikte uitgangen",
+          "number_mode": "Weergave gainregelaars",
+          "stereo_link": "Stereoparen koppelen",
+          "media_players": "Mediaspeler per uitgangszone",
+          "power_off": "De DMP wordt soms uitgeschakeld"
+        },
+        "data_description": {
+          "scan_interval": "Wijzigingen worden door de DMP doorgestuurd; deze periodieke verversing is een vangnet en houdt de Telnet-sessie open.",
+          "preset_count": "Hoeveel presets de presetkeuze toont (0 verbergt hem).",
+          "meters": "Experimenteel. Leest elke 2 seconden de signaalmeters. Een DMP 64 met firmware 1.x geeft geen niveaus via Telnet: deze sensoren blijven dan op 0.",
+          "allow_control": "Uit: de integratie leest de DMP alleen uit en weigert gain, mute, groepen en presets. Configuratiecommando's worden nooit verstuurd, ongeacht deze instelling.",
+          "inputs": "Entiteiten van niet-aangevinkte ingangen (en hun mixpunten en meters) worden uitgeschakeld. Weer aanvinken schakelt ze weer in.",
+          "outputs": "Entiteiten van niet-aangevinkte uitgangen (en hun mixpunten en meters) worden uitgeschakeld. Weer aanvinken schakelt ze weer in.",
+          "number_mode": "Schuif én dB-invoerveld: elke gain krijgt een schuif plus een apart veld om een exacte dB-waarde te typen; beide bedienen dezelfde instelling.",
+          "stereo_link": "Kanalen waarvan de naam alleen in L/R verschilt (bijv. VersterkerL en VersterkerR) krijgen ook één gekoppelde gain, dB-invoer en mute. De gekoppelde gain verschuift links en rechts samen, met behoud van de balans.",
+          "media_players": "Een mediaspeler per stereopaar of losse uitgang, voor volumekaarten en spraakassistenten. Volume 0–100% loopt van −60 tot 0 dB; 0% is stil.",
+          "power_off": "Vink dit aan als de DMP samen met je audio wordt uitgeschakeld. Als hij wegvalt, meldt de integratie dat één keer, probeert het een paar keer en wacht daarna rustig (elke minuut een controle, zonder logmeldingen) tot de DMP weer aan gaat; zodra de DMP zich op het netwerk meldt, wordt direct verbonden."
+        }
+      }
+    }
+  },
+  "entity": {
+    "number": {
+      "input_gain": {
+        "name": "Ingang {channel} gain"
+      },
+      "premix_gain": {
+        "name": "Ingang {channel} pre-mixer gain"
+      },
+      "virtual_return_gain": {
+        "name": "Virtuele return {channel} gain"
+      },
+      "output_gain": {
+        "name": "Uitgang {channel} gain"
+      },
+      "mix_gain": {
+        "name": "Mix ingang {input} → uitgang {output}"
+      },
+      "group_gain": {
+        "name": "Groep {group}"
+      },
+      "input_gain_named": {
+        "name": "{name} gain"
+      },
+      "output_gain_named": {
+        "name": "{name} gain"
+      },
+      "premix_gain_named": {
+        "name": "{name} pre-mixer gain"
+      },
+      "mix_gain_named": {
+        "name": "Mix {input} → {output}"
+      },
+      "input_gain_box": {
+        "name": "Ingang {channel} gain (dB-invoer)"
+      },
+      "premix_gain_box": {
+        "name": "Ingang {channel} pre-mixer gain (dB-invoer)"
+      },
+      "virtual_return_gain_box": {
+        "name": "Virtuele return {channel} gain (dB-invoer)"
+      },
+      "output_gain_box": {
+        "name": "Uitgang {channel} gain (dB-invoer)"
+      },
+      "mix_gain_box": {
+        "name": "Mix ingang {input} → uitgang {output} (dB-invoer)"
+      },
+      "group_gain_box": {
+        "name": "Groep {group} (dB-invoer)"
+      },
+      "input_gain_named_box": {
+        "name": "{name} gain (dB-invoer)"
+      },
+      "output_gain_named_box": {
+        "name": "{name} gain (dB-invoer)"
+      },
+      "premix_gain_named_box": {
+        "name": "{name} pre-mixer gain (dB-invoer)"
+      },
+      "mix_gain_named_box": {
+        "name": "Mix {input} → {output} (dB-invoer)"
+      },
+      "input_pair_gain": {
+        "name": "{name} gain"
+      },
+      "input_pair_gain_box": {
+        "name": "{name} gain (dB-invoer)"
+      },
+      "output_pair_gain": {
+        "name": "{name} gain"
+      },
+      "output_pair_gain_box": {
+        "name": "{name} gain (dB-invoer)"
+      }
+    },
+    "switch": {
+      "input_mute": {
+        "name": "Ingang {channel} mute"
+      },
+      "premix_mute": {
+        "name": "Ingang {channel} pre-mixer mute"
+      },
+      "virtual_return_mute": {
+        "name": "Virtuele return {channel} mute"
+      },
+      "output_mute": {
+        "name": "Uitgang {channel} mute"
+      },
+      "mix_mute": {
+        "name": "Mix ingang {input} → uitgang {output} mute"
+      },
+      "group_mute": {
+        "name": "Groep {group} mute"
+      },
+      "input_mute_named": {
+        "name": "{name} mute"
+      },
+      "output_mute_named": {
+        "name": "{name} mute"
+      },
+      "premix_mute_named": {
+        "name": "{name} pre-mixer mute"
+      },
+      "mix_mute_named": {
+        "name": "Mix {input} → {output} mute"
+      },
+      "input_pair_mute": {
+        "name": "{name} mute"
+      },
+      "output_pair_mute": {
+        "name": "{name} mute"
+      }
+    },
+    "select": {
+      "preset": {
+        "name": "Preset"
+      }
+    },
+    "sensor": {
+      "firmware": {
+        "name": "Firmware"
+      },
+      "part_number": {
+        "name": "Onderdeelnummer"
+      },
+      "model": {
+        "name": "Model"
+      },
+      "temperature": {
+        "name": "Interne temperatuur"
+      },
+      "input_meter": {
+        "name": "Ingang {channel} meter"
+      },
+      "output_meter": {
+        "name": "Uitgang {channel} meter"
+      },
+      "virtual_return_meter": {
+        "name": "Virtuele return {channel} meter"
+      },
+      "supply_3v3": {
+        "name": "Voeding 3,3 V"
+      },
+      "supply_5v": {
+        "name": "Voeding 5 V"
+      },
+      "supply_neg_5v": {
+        "name": "Voeding 5 V negatief"
+      },
+      "supply_12v": {
+        "name": "Voeding 12 V"
+      },
+      "supply_neg_12v": {
+        "name": "Voeding 12 V negatief"
+      },
+      "input_meter_named": {
+        "name": "{name} meter"
+      },
+      "output_meter_named": {
+        "name": "{name} meter"
+      }
+    },
+    "binary_sensor": {
+      "connection": {
+        "name": "Verbinding"
+      }
+    },
+    "media_player": {
+      "zone": {
+        "name": "Uitgang {channel}"
+      },
+      "zone_named": {
+        "name": "{name}"
+      }
+    },
+    "button": {
+      "rediscover": {
+        "name": "DMP opnieuw verkennen"
+      }
+    }
+  },
+  "services": {
+    "send_command": {
+      "name": "SIS-commando versturen",
+      "description": "Stuur een los Extron SIS-commando naar de DMP en krijg het antwoord terug.",
+      "fields": {
+        "config_entry_id": {
+          "name": "DMP",
+          "description": "De DMP om naar te sturen (optioneel als je er maar één hebt)."
+        },
+        "command": {
+          "name": "Commando",
+          "description": "SIS-commando. Gebruik {esc} voor het Escape-teken en {cr} voor carriage return, bijv. {esc}G60000AU. Alleen uitlees- en bedieningscommando's worden geaccepteerd."
+        },
+        "timeout": {
+          "name": "Timeout",
+          "description": "Aantal seconden wachten op antwoord."
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "invalid_auth": {
+      "message": "De DMP weigerde het wachtwoord."
+    },
+    "cannot_connect": {
+      "message": "Kan geen verbinding maken met de DMP: {error}"
+    },
+    "control_disabled": {
+      "message": "Bediening van de DMP staat uit in de opties van de integratie."
+    },
+    "command_failed": {
+      "message": "Het DMP-commando is mislukt: {error}"
+    },
+    "command_not_allowed": {
+      "message": "Commando {command} geweigerd: alleen uitlees- en bedieningscommando's zijn toegestaan, configuratiecommando's worden nooit naar de DMP gestuurd."
+    }
+  },
+  "selector": {
+    "number_mode": {
+      "options": {
+        "both": "Schuif én dB-invoerveld",
+        "slider": "Schuifregelaar",
+        "box": "dB-invoerveld",
+        "auto": "Automatisch"
+      }
+    }
+  },
+  "issues": {
+    "meters_inactive": {
+      "title": "Signaalmeters van {name} geven geen niveaus",
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "Signaalmeters uitzetten",
+            "description": "De signaalmeters van {name} geven al 10 minuten dezelfde waarde. Een DMP 64 met firmware 1.x geeft via Telnet geen niveaus door; deze sensoren blijven dan op 0 en veroorzaken alleen netwerkverkeer. Signaalmeters uitzetten?"
+          }
+        }
+      }
+    }
+  }
+}

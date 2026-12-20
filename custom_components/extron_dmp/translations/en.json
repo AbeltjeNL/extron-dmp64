@@ -1,0 +1,351 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Extron DMP",
+        "description": "Connect to the Extron DMP over Telnet (SIS). Leave the password empty if none is set.",
+        "data": {
+          "host": "Host",
+          "port": "Port",
+          "password": "Password"
+        },
+        "data_description": {
+          "host": "IP address or host name of the DMP",
+          "password": "Administrator or user password of the DMP",
+          "port": "Telnet port of the DMP (default 23)"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Password for Extron DMP",
+        "description": "The DMP at {host} rejected the password. Enter the current password.",
+        "data": {
+          "password": "Password"
+        },
+        "data_description": {
+          "password": "Administrator or user password of the DMP"
+        }
+      },
+      "reconfigure": {
+        "title": "Reconfigure Extron DMP",
+        "data": {
+          "host": "Host",
+          "port": "Port",
+          "password": "Password"
+        },
+        "data_description": {
+          "host": "IP address or host name of the DMP",
+          "port": "Telnet port of the DMP (default 23)",
+          "password": "Administrator or user password of the DMP"
+        }
+      },
+      "channels": {
+        "title": "Inputs and outputs in use",
+        "description": "Channels with a name of your own in the DMP are preselected. Entities of channels you leave unchecked are created disabled; you can change this later in the options.",
+        "data": {
+          "inputs": "Inputs in use",
+          "outputs": "Outputs in use",
+          "power_off": "The DMP is switched off now and then"
+        },
+        "data_description": {
+          "inputs": "Entities of unchecked inputs (and their mix-points and meters) are disabled. Checking them again re-enables them.",
+          "outputs": "Entities of unchecked outputs (and their mix-points and meters) are disabled. Checking them again re-enables them.",
+          "power_off": "Tick this if the DMP is switched off together with your audio. When it goes away, the integration logs this once, tries a few times and then waits quietly (a check every minute, no log messages) until the DMP is switched on again; it reconnects at once when the DMP shows up on the network."
+        }
+      },
+      "discovery_confirm": {
+        "title": "Extron {model} found",
+        "description": "An Extron {model} was found at {host}. Enter its password (leave empty if none is set).",
+        "data": {
+          "password": "Password"
+        },
+        "data_description": {
+          "password": "Administrator or user password of the DMP"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Cannot connect to the DMP",
+      "invalid_auth": "Password missing or incorrect",
+      "unknown": "Unexpected error"
+    },
+    "abort": {
+      "already_configured": "This DMP is already configured",
+      "unique_id_mismatch": "This is a different DMP than the one configured",
+      "not_supported": "This Extron device is not a DMP",
+      "cannot_connect": "Cannot connect to the DMP"
+    },
+    "flow_title": "{name}"
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Extron DMP options",
+        "data": {
+          "scan_interval": "Full refresh interval (seconds)",
+          "preset_count": "Number of presets",
+          "meters": "Signal meters (experimental)",
+          "allow_control": "Allow control",
+          "inputs": "Inputs in use",
+          "outputs": "Outputs in use",
+          "number_mode": "Gain control style",
+          "stereo_link": "Link stereo pairs",
+          "media_players": "Media player per output zone",
+          "power_off": "The DMP is switched off now and then"
+        },
+        "data_description": {
+          "scan_interval": "Changes are pushed by the DMP; this periodic refresh is a safety net and keeps the Telnet session alive.",
+          "preset_count": "How many presets to offer in the preset selector (0 hides it).",
+          "meters": "Experimental. Polls signal meters every 2 seconds. DMP 64 units with firmware 1.x do not report levels over Telnet: these sensors then stay at 0.",
+          "allow_control": "When off, the integration only reads from the DMP: gain, mute, group and preset controls are refused. Configuration commands are never sent, whatever this setting.",
+          "inputs": "Entities of unchecked inputs (and their mix-points and meters) are disabled. Checking them again re-enables them.",
+          "outputs": "Entities of unchecked outputs (and their mix-points and meters) are disabled. Checking them again re-enables them.",
+          "number_mode": "Slider and dB entry field: every gain gets a slider plus a separate field to type an exact dB value; both control the same setting.",
+          "stereo_link": "Channels whose names differ only in L/R (e.g. VersterkerL and VersterkerR) also get one linked gain, dB entry and mute. Moving the linked gain keeps the balance between left and right.",
+          "media_players": "A media player per stereo pair or single output, for volume cards and voice assistants. Volume 0–100% maps to −60…0 dB; 0% is silent.",
+          "power_off": "Tick this if the DMP is switched off together with your audio. When it goes away, the integration logs this once, tries a few times and then waits quietly (a check every minute, no log messages) until the DMP is switched on again; it reconnects at once when the DMP shows up on the network."
+        }
+      }
+    }
+  },
+  "entity": {
+    "number": {
+      "input_gain": {
+        "name": "Input {channel} gain"
+      },
+      "premix_gain": {
+        "name": "Input {channel} pre-mixer gain"
+      },
+      "virtual_return_gain": {
+        "name": "Virtual return {channel} gain"
+      },
+      "output_gain": {
+        "name": "Output {channel} gain"
+      },
+      "mix_gain": {
+        "name": "Mix input {input} → output {output}"
+      },
+      "group_gain": {
+        "name": "Group {group}"
+      },
+      "input_gain_named": {
+        "name": "{name} gain"
+      },
+      "output_gain_named": {
+        "name": "{name} gain"
+      },
+      "premix_gain_named": {
+        "name": "{name} pre-mixer gain"
+      },
+      "mix_gain_named": {
+        "name": "Mix {input} → {output}"
+      },
+      "input_gain_box": {
+        "name": "Input {channel} gain (dB entry)"
+      },
+      "premix_gain_box": {
+        "name": "Input {channel} pre-mixer gain (dB entry)"
+      },
+      "virtual_return_gain_box": {
+        "name": "Virtual return {channel} gain (dB entry)"
+      },
+      "output_gain_box": {
+        "name": "Output {channel} gain (dB entry)"
+      },
+      "mix_gain_box": {
+        "name": "Mix input {input} → output {output} (dB entry)"
+      },
+      "group_gain_box": {
+        "name": "Group {group} (dB entry)"
+      },
+      "input_gain_named_box": {
+        "name": "{name} gain (dB entry)"
+      },
+      "output_gain_named_box": {
+        "name": "{name} gain (dB entry)"
+      },
+      "premix_gain_named_box": {
+        "name": "{name} pre-mixer gain (dB entry)"
+      },
+      "mix_gain_named_box": {
+        "name": "Mix {input} → {output} (dB entry)"
+      },
+      "input_pair_gain": {
+        "name": "{name} gain"
+      },
+      "input_pair_gain_box": {
+        "name": "{name} gain (dB entry)"
+      },
+      "output_pair_gain": {
+        "name": "{name} gain"
+      },
+      "output_pair_gain_box": {
+        "name": "{name} gain (dB entry)"
+      }
+    },
+    "switch": {
+      "input_mute": {
+        "name": "Input {channel} mute"
+      },
+      "premix_mute": {
+        "name": "Input {channel} pre-mixer mute"
+      },
+      "virtual_return_mute": {
+        "name": "Virtual return {channel} mute"
+      },
+      "output_mute": {
+        "name": "Output {channel} mute"
+      },
+      "mix_mute": {
+        "name": "Mix input {input} → output {output} mute"
+      },
+      "group_mute": {
+        "name": "Group {group} mute"
+      },
+      "input_mute_named": {
+        "name": "{name} mute"
+      },
+      "output_mute_named": {
+        "name": "{name} mute"
+      },
+      "premix_mute_named": {
+        "name": "{name} pre-mixer mute"
+      },
+      "mix_mute_named": {
+        "name": "Mix {input} → {output} mute"
+      },
+      "input_pair_mute": {
+        "name": "{name} mute"
+      },
+      "output_pair_mute": {
+        "name": "{name} mute"
+      }
+    },
+    "select": {
+      "preset": {
+        "name": "Preset"
+      }
+    },
+    "sensor": {
+      "firmware": {
+        "name": "Firmware"
+      },
+      "part_number": {
+        "name": "Part number"
+      },
+      "model": {
+        "name": "Model"
+      },
+      "temperature": {
+        "name": "Internal temperature"
+      },
+      "input_meter": {
+        "name": "Input {channel} meter"
+      },
+      "output_meter": {
+        "name": "Output {channel} meter"
+      },
+      "virtual_return_meter": {
+        "name": "Virtual return {channel} meter"
+      },
+      "supply_3v3": {
+        "name": "Supply 3.3 V"
+      },
+      "supply_5v": {
+        "name": "Supply 5 V"
+      },
+      "supply_neg_5v": {
+        "name": "Supply 5 V negative"
+      },
+      "supply_12v": {
+        "name": "Supply 12 V"
+      },
+      "supply_neg_12v": {
+        "name": "Supply 12 V negative"
+      },
+      "input_meter_named": {
+        "name": "{name} meter"
+      },
+      "output_meter_named": {
+        "name": "{name} meter"
+      }
+    },
+    "binary_sensor": {
+      "connection": {
+        "name": "Connection"
+      }
+    },
+    "media_player": {
+      "zone": {
+        "name": "Output {channel}"
+      },
+      "zone_named": {
+        "name": "{name}"
+      }
+    },
+    "button": {
+      "rediscover": {
+        "name": "Explore DMP again"
+      }
+    }
+  },
+  "services": {
+    "send_command": {
+      "name": "Send SIS command",
+      "description": "Send a raw Extron SIS command to the DMP and return the reply.",
+      "fields": {
+        "config_entry_id": {
+          "name": "DMP",
+          "description": "The DMP to send to (optional when you have only one)."
+        },
+        "command": {
+          "name": "Command",
+          "description": "SIS command. Use {esc} for the Escape character and {cr} for carriage return, e.g. {esc}G60000AU. Only read and operating commands are accepted."
+        },
+        "timeout": {
+          "name": "Timeout",
+          "description": "Seconds to wait for a reply."
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "invalid_auth": {
+      "message": "The DMP rejected the password."
+    },
+    "cannot_connect": {
+      "message": "Cannot connect to the DMP: {error}"
+    },
+    "control_disabled": {
+      "message": "Control of the DMP is disabled in the integration options."
+    },
+    "command_failed": {
+      "message": "The DMP command failed: {error}"
+    },
+    "command_not_allowed": {
+      "message": "Command {command} was refused: only read and operating commands are allowed, configuration commands are never sent to the DMP."
+    }
+  },
+  "selector": {
+    "number_mode": {
+      "options": {
+        "both": "Slider and dB entry field",
+        "slider": "Slider",
+        "box": "dB entry field",
+        "auto": "Automatic"
+      }
+    }
+  },
+  "issues": {
+    "meters_inactive": {
+      "title": "Signal meters of {name} do not report levels",
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "Turn signal meters off",
+            "description": "The signal meters of {name} have reported the same value for 10 minutes. DMP 64 units with firmware 1.x do not report levels over Telnet, so these sensors stay at 0 and only cause network traffic. Turn the signal meters off?"
+          }
+        }
+      }
+    }
+  }
+}
